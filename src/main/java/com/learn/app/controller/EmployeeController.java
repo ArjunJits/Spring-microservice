@@ -18,9 +18,9 @@ public class EmployeeController {
         List<Employee> emplist = employeeService.getAllEmployeeList();
         return emplist;
     }
-
     @GetMapping("/{id}")
     public Employee getEmployee(@PathVariable Integer id) {
+        //good job arjun
         Employee emp = employeeService.getEmployeeByID(id);
         return emp;
     }
