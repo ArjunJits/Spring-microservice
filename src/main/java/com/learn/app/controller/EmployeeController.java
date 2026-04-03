@@ -24,10 +24,18 @@ public class EmployeeController {
         Employee emp = employeeService.getEmployeeByID(id);
         return emp;
     }
+
     @PostMapping("/add")
     public Employee addEmployee(@RequestBody Employee e) {
         Employee e1 = employeeService.saveEmployee(e);
         return e1;
     }
+
+    @DeleteMapping("/{id}")
+    public String deleteEmployee(@PathVariable Integer id) {
+        var msg = employeeService.deleteEmployeeById(id);
+        return msg;
+    }
+
 
 }
