@@ -2,6 +2,7 @@ package com.learn.app.service;
 
 import com.learn.app.dto.Employee;
 import com.learn.app.exceptions.EmployeeNotFoundException;
+import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -39,4 +40,13 @@ public class EmployeeServiceImpl implements EmployeeService {
         emp.remove(employee);
         return "Removed the Employee ID " + id;
     }
+
+    @PostConstruct
+    public void init() {
+        Employee emp1 = new Employee(1, "John Doe", 50000.0);
+        Employee emp2 = new Employee(2, "John Doe1", 40000.0);
+        Employee emp3 = new Employee(3, "John Doe2", 60000.0);
+        emp.addAll(List.of(emp1, emp2, emp3));
+    }
+
 }
