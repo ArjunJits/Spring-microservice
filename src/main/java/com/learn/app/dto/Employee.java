@@ -8,8 +8,8 @@ public record Employee(int empId, String name, Double salary) {
         this(0, null, null);
     }
 
-    public Integer id() {
+    public int id() {
         return empId;
     }
-    // this is new way of creating record done tq
+
 }
